@@ -6,7 +6,18 @@ const morgan = require('morgan')
 const { engine: exphbsEngine } = require('express-handlebars')
 const port = 3000
 const route = require('./routes/index.js')
-const { pool } = require('./config/pool.js')
+const { pool } = require('./config/db.js')
+const userRoutes = require('./routes/user.routes');
+const categoryRoutes = require('./routes/category.routes');
+const vocabularyRoutes = require('./routes/vocabulary.routes');
+const favoriteRoutes = require('./routes/favorite.routes');
+const progressRoutes = require('./routes/progress.routes');
+
+app.use('/api/users', userRoutes);
+app.use('/api/categories', categoryRoutes);
+app.use('/api/vocabularies', vocabularyRoutes);
+app.use('/api/favorites', favoriteRoutes);
+app.use('/api/progress', progressRoutes);
 
 app.use(morgan('combined'))
 app.use(express.urlencoded({ extended: true }))
